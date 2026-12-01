@@ -150,6 +150,21 @@ function draw() {
              gameState = "GAMEOVER";
           }
 
+          
+          // Kontrollera att bilarna inte krockar
+        if (enemy2Y <= enemyY + carSize * 2 && enemy2X < enemyX + enemySize && enemy2X + enemy2Size > enemyX) {
+            enemy2X = floor(random(75, width - 75 - enemy2Size)); 
+            enemy2Y = -105;
+            // Slumpa ny position för lila bilen
+        }
+
+
+        
+          
+          
+          
+  
+
         
 
 
