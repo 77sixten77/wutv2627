@@ -5,16 +5,18 @@ let carSpeed = 5;
 
 let gameState="START";
 
+let score = 0; // Håller reda på spelarens poäng
+
 let enemyX; // Slumpmässig horisontell position
 let enemyY = -75; // Startposition för motståndarbilen (y, utanför skärmen)
 let enemySize = 50; // Storlek på motståndarbilen
-let enemySpeed = 6; // Hastighet för motståndarbilen
+let enemySpeed = 7; // Hastighet för motståndarbilen
 
 // Lila bil
 let enemy2X; // Slumpmässig horisontell position
 let enemy2Y = -75; // Startposition för motståndarbilen (y, utanför skärmen)
 let enemy2Size = 50; // Storlek på motståndarbilen
-let enemy2Speed = 8; // Hastighet för motståndarbilen
+let enemy2Speed = 9; // Hastighet för motståndarbilen
 
 
 
@@ -35,6 +37,9 @@ function draw() {
 
     if(gameState=="START"){
         //Rita upp startsida
+    // Svart kanlinje för följande objekt
+    stroke('black'); // Svart kantlinje
+    strokeWeight(2);
     textAlign(CENTER);
     textSize(64);
     text("Krocka Inte!", width/2, 200);
@@ -43,7 +48,7 @@ function draw() {
     fill('blue');
     
     } else if(gameState=="PLAY"){
-        //Spela spelet
+        score = score + 1; // Öka poängen varje gång `draw()` körs
        
         //Svart outline på allting
         stroke('black'); // Svart kantlinje
@@ -54,6 +59,16 @@ function draw() {
         fill('green'); // Färg för gräs
         rect(0, 0, 75, height); // Gräs till vänster
         rect(width - 75, 0, 75, height); // Gräs till höger
+
+        // Visa poängen
+        fill('yellow');
+        textSize(24);
+        textAlign(LEFT);
+        text("Poäng:", 1, 28); // Visa poängen längst upp till vänster
+
+        // Visa själva poängen under "Poäng"
+        textSize(20);
+        text(score, 15, 55); 
 
         
         //Vägmarkering
@@ -156,6 +171,8 @@ function draw() {
             enemy2X = floor(random(75, width - 75 - enemy2Size)); 
             enemy2Y = -105;
             // Slumpa ny position för lila bilen
+
+          
         }
 
 
@@ -173,11 +190,19 @@ function draw() {
   } else if(gameState=="GAMEOVER"){
     /* Rita upp GameOver-sida med möjlighet att börja om. */
     textSize(50);
+    textAlign(CENTER);
     text("Du Krockade!!!", width/2, 165);
-    fill('darkred');
+    fill('red');
+    
+    // Visa poängen spelaren nådde
+    fill('yellow');
+    textSize(30);
+    text("Poäng: " + score, width / 2, 220); // Visa poängen under "Du Krockade!!!"
+    
+    fill('red');
     textSize(21);
-    text("Tryck SPACE för Restart", width/2, 220);
-    fill('darkred');
+    text("Tryck SPACE för Restart", width/2, 400);
+    
     
   }
 
@@ -194,11 +219,17 @@ function keyPressed(){
     //Starta spelet när man trycker blanksteg.
     if(keyCode==32){
       gameState="PLAY";
+
+      score = 0; // Återställ poängen när spelet startar om
+
       enemyX = floor(random(75, width - 75 - enemySize)); // Slumpmässig horisontell position
       enemyY = -100; // Startposition för motståndarbilen (y, utanför skärmen)
       
       enemy2X = floor(random(75, width - 75 - enemy2Size)); // Slumpmässig horisontell position
       enemy2Y = -100; // Startposition för motståndarbilen (y, utanför skärmen)
+
+      carX = floor(random(75, width - 75 - carSize)); // Slumpmässig horisontell position
+      carY = 480;
 
     }
   }
