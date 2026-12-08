@@ -18,19 +18,10 @@ let enemy2Y = -75; // Startposition för motståndarbilen (y, utanför skärmen)
 let enemy2Size = 50; // Storlek på motståndarbilen
 let enemy2Speed = 9; // Hastighet för motståndarbilen
 
-
-
-
-
 function setup() {
   createCanvas(500, 600);
   enemyX = floor(random(75, width - 75 - carSize)); // Slumpmässig horisontell position
-
 }
-
-
-
-
 
 function draw() {
   background('gray');
@@ -70,14 +61,12 @@ function draw() {
 
     // Visa själva poängen under "Poäng"
     textSize(20);
-    text(score, 15, 55);
-
+    text(score, 25, 55);
 
     //Vägmarkering
     stroke('white');
     strokeWeight(9);
     line(width / 2, 0, width / 2, height); // Mittlinje
-
 
     // Svart kanlinje för följande objekt
     stroke('black'); // Svart kantlinje
@@ -87,33 +76,26 @@ function draw() {
     fill('blue'); // Färg på bilen
     rect(carX, carY, carSize, carSize * 2, 4); // Rektangel för bilen
 
-
-
     // Tangentbordstyrning
-    if (keyIsDown(RIGHT_ARROW) || key === 'd' || key === 'D') {
+    if (keyIsDown(RIGHT_ARROW) || keyIsDown('d') || keyIsDown('D')) {
       carX = carX + carSpeed;
     }
 
-    if (keyIsDown(LEFT_ARROW) || key === 'a' || key === 'A') {
+    if (keyIsDown(LEFT_ARROW) || keyIsDown('a') || keyIsDown('A')) {
       carX = carX - carSpeed;
     }
 
-    if (keyIsDown(UP_ARROW) || key === 'w' || key === 'W') {
+    if (keyIsDown(UP_ARROW) || keyIsDown('w') || keyIsDown('W')) {
       carY = carY - carSpeed;
     }
 
-    if (keyIsDown(DOWN_ARROW) || key === 's' || key === 'S') {
+    if (keyIsDown(DOWN_ARROW) || keyIsDown('s') || keyIsDown('S')) {
       carY = carY + carSpeed;
     }
-
-
 
     // Begränsa bilens rörelse inom skärmen
     carX = constrain(carX, 75, width - 75 - carSize);
     carY = constrain(carY, 0, height - carSize * 2);
-
-
-
 
     // Rita motståndarbilen
     fill('red'); // Färg för motståndarbilen
@@ -123,22 +105,17 @@ function draw() {
     fill('purple'); // Färg för motståndarbilen
     rect(enemy2X, enemy2Y, enemy2Size, enemy2Size * 2, 4); // Form för motståndarbilen
 
-
     // Flytta motståndarbilen nedåt
     enemyY = enemyY + enemySpeed;
 
     // Flytta motståndarbilen nedåt - lila
     enemy2Y = enemy2Y + enemy2Speed;
 
-
-
-
     // Återställ motståndarbilen när den lämnar skärmen
     if (enemyY > height) {
       enemyY = -100; // Starta om ovanför skärmen
       enemyX = random(75, width - 75 - enemySize); // Slumpa ny horisontell position
     }
-
 
     // Återställ motståndarbilen när den lämnar skärmen - lila
     if (enemy2Y > height) {
@@ -156,7 +133,6 @@ function draw() {
       gameState = "GAMEOVER";
     }
 
-
     // Kollision - lila
     if (
       carX + carSize > enemy2X
@@ -167,29 +143,13 @@ function draw() {
       gameState = "GAMEOVER";
     }
 
-
     // Kontrollera att bilarna inte krockar
     if (enemy2Y <= enemyY + carSize * 2 && enemy2X < enemyX + enemySize && enemy2X + enemy2Size > enemyX) {
       enemy2X = floor(random(75, width - 75 - enemy2Size));
       enemy2Y = -105;
-      // Slumpa ny position för lila bilen
-
-
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-  } else if (gameState == "GAMEOVER") {
+    } else if (gameState == "GAMEOVER") {
     /* Rita upp GameOver-sida med möjlighet att börja om. */
     textSize(50);
     textAlign(CENTER);
@@ -204,18 +164,8 @@ function draw() {
     fill('red');
     textSize(21);
     text("Tryck SPACE för Restart", width / 2, 400);
-
-
   }
-
-
-
 }
-
-
-
-
-
 
 function keyPressed() {
   //Starta spelet när man trycker blanksteg.
@@ -232,6 +182,21 @@ function keyPressed() {
 
     carX = floor(random(75, width - 75 - carSize)); // Slumpmässig horisontell position
     carY = 480;
-
   }
 }
+
+/*
+// Nollställ spelets grundvärden
+function resetGame(){
+  score = 0; // Återställ poängen när spelet startar om
+
+  enemyX = floor(random(75, width - 75 - enemySize)); // Slumpmässig horisontell position
+  enemyY = -100; // Startposition för motståndarbilen (y, utanför skärmen)
+
+  enemy2X = floor(random(75, width - 75 - enemy2Size)); // Slumpmässig horisontell position
+  enemy2Y = -100; // Startposition för motståndarbilen (y, utanför skärmen)
+
+  carX = floor(random(75, width - 75 - carSize)); // Slumpmässig horisontell position
+  carY = 480;
+}
+  */
