@@ -10,13 +10,13 @@ let score = 0; // Håller reda på spelarens poäng
 let enemyX; // Slumpmässig horisontell position
 let enemyY = -75; // Startposition för motståndarbilen (y, utanför skärmen)
 let enemySize = 50; // Storlek på motståndarbilen
-let enemySpeed = 7; // Hastighet för motståndarbilen
+let enemySpeed = 6; // Hastighet för motståndarbilen
 
 // Lila bil
 let enemy2X; // Slumpmässig horisontell position
 let enemy2Y = -75; // Startposition för motståndarbilen (y, utanför skärmen)
 let enemy2Size = 50; // Storlek på motståndarbilen
-let enemy2Speed = 9; // Hastighet för motståndarbilen
+let enemy2Speed = 8; // Hastighet för motståndarbilen
 
 function setup() {
   createCanvas(500, 600);
@@ -40,7 +40,9 @@ function draw() {
 
   } else if (gameState == "PLAY") {
     if (frameCount % 60 === 0) { // Öka poängen varje sekund
-      score++;
+      score = score + 1;
+      enemySpeed = enemySpeed * 1.02; // Öka hastigheten för motståndarbilen
+      enemy2Speed = enemy2Speed * 1.02; // Öka hastigheten för motståndarbilen - lila
     }
 
     //Svart outline på allting
@@ -182,6 +184,9 @@ function keyPressed() {
 
     carX = floor(random(75, width - 75 - carSize)); // Slumpmässig horisontell position
     carY = 480;
+
+    enemySpeed = 6; // Återställ hastigheten för motståndarbilen
+    enemy2Speed = 8; // Återställ hastigheten för motståndarbilen - lila
   }
 }
 
