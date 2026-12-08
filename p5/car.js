@@ -1,3 +1,7 @@
+let timeOfDay = 0;
+
+let rotationAngle = 0;
+
 let carX = 225;
 let carY = 480;
 let carSize = 50;
@@ -39,6 +43,15 @@ function draw() {
     fill('blue');
 
   } else if (gameState == "PLAY") {
+    //Växla mellan dag och natt var 15:e sekund
+    if (frameCount % (60 * 15) === 0) {
+      timeOfDay = (timeOfDay + 1); // Växla mellan dag och natt
+    }
+
+    // Öka rotationsvinkeln för att skapa en roterande effekt
+    rotationAngle = rotationAngle + 0.01;
+
+
     if (frameCount % 60 === 0) { // Öka poängen varje sekund
       score = score + 1;
       enemySpeed = enemySpeed * 1.02; // Öka hastigheten för motståndarbilen
@@ -107,6 +120,46 @@ function draw() {
     fill('purple'); // Färg för motståndarbilen
     rect(enemy2X, enemy2Y, enemy2Size, enemy2Size * 2, 4); // Form för motståndarbilen
 
+    // Rita solen eller månen beroende på tid
+    if (timeOfDay === 0) {
+      // Dag
+      fill('yellow');
+      noStroke();
+      push();
+      translate(width - 50, 50); // Flytta till övre högra hörnet
+      rotate(rotationAngle); // Rotera solen
+      ellipse(0, 0, 80, 80); // Rita solen.
+      
+      // Lägg till detaljer (strålar)
+      stroke('orange');
+      strokeWeight(3);
+      line(0, -50, 0, -40); // Övre strålen
+      line(0, 50, 0, 40); // Nedre strålen
+      line(-50, 0, -40, 0); // Vänstra strålen
+      line(50, 0, 40, 0); // Högra strålen
+      pop();
+    } if (timeOfDay === 1) {
+      // Natt
+      fill('white');
+      noStroke();
+      push();
+      translate(width - 50, 50); // Flytta till övre högra hörnet
+      rotate(rotationAngle); // Rotera månen
+      ellipse(0, 0, 80, 80); // Rita månen
+
+      // Lägg till detaljer (kratrar)
+      fill('lightgray');
+      noStroke();
+      ellipse(-20, -20, 15, 15); // Övre vänstra kratern
+      ellipse(10, 10, 10, 10); // Nedre högra kratern
+      ellipse(20, -10, 8, 8); // Övre högra kratern
+      pop();
+
+      // Minska ljusstyrkan för att simulera natt
+      fill(0, 0, 0, 150); // Halvtransparent svart lager
+      rect(0, 0, width, height); // Täck hela skärmen
+    }
+
     // Flytta motståndarbilen nedåt
     enemyY = enemyY + enemySpeed;
 
@@ -152,9 +205,10 @@ function draw() {
     }
 
     } else if (gameState == "GAMEOVER") {
-    /* Rita upp GameOver-sida med möjlighet att börja om. */
+    // Rita upp GameOver-sida med möjlighet att börja om.
     textSize(50);
     textAlign(CENTER);
+    stroke('black'); // Svart kantlinje
     text("Du Krockade!!!", width / 2, 165);
     fill('red');
 
@@ -187,6 +241,8 @@ function keyPressed() {
 
     enemySpeed = 6; // Återställ hastigheten för motståndarbilen
     enemy2Speed = 8; // Återställ hastigheten för motståndarbilen - lila
+
+    timeOfDay = 0; // Återställ tiden på dagen till dag
   }
 }
 
