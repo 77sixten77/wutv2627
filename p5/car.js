@@ -1,30 +1,38 @@
+let player = {
+  x: 225,
+  y: 480,
+  size: 50,
+  speed: 5
+}
+
+let enemy = {
+  x: 0, // Slumpmässig horisontell position
+  y: -75,
+  size: 50,
+  speed: 5
+}
+
+let enemy2 = {
+  x: 0, // Slumpmässig horisontell position
+  y: -75,
+  size: 50,
+  speed: 7
+}
+
 let timeOfDay = 0;
 
 let rotationAngle = 0;
-
-let carX = 225;
-let carY = 480;
-let carSize = 50;
-let carSpeed = 5;
 
 let gameState = "START";
 
 let score = 0; // Håller reda på spelarens poäng
 
-let enemyX; // Slumpmässig horisontell position
-let enemyY = -75; // Startposition för motståndarbilen (y, utanför skärmen)
-let enemySize = 50; // Storlek på motståndarbilen
-let enemySpeed = 6; // Hastighet för motståndarbilen
 
-// Lila bil
-let enemy2X; // Slumpmässig horisontell position
-let enemy2Y = -75; // Startposition för motståndarbilen (y, utanför skärmen)
-let enemy2Size = 50; // Storlek på motståndarbilen
-let enemy2Speed = 8; // Hastighet för motståndarbilen
 
 function setup() {
   createCanvas(500, 600);
-  enemyX = floor(random(75, width - 75 - carSize)); // Slumpmässig horisontell position
+  enemy.x = floor(random(75, width - 75 - player.size)); // Slumpmässig horisontell position
+  enemy2.x = floor(random(75, width - 75 - player.size)); // Slumpmässig horisontell position
 }
 
 function draw() {
@@ -54,7 +62,7 @@ function draw() {
 
     if (frameCount % 60 === 0) { // Öka poängen varje sekund
       score = score + 1;
-      enemySpeed = enemySpeed * 1.02; // Öka hastigheten för motståndarbilen
+      enemy.speed = enemy.speed * 1.02; // Öka hastigheten för motståndarbilen
       enemy2Speed = enemy2Speed * 1.02; // Öka hastigheten för motståndarbilen - lila
     }
 
@@ -89,32 +97,32 @@ function draw() {
 
     // Rita bilen
     fill('blue'); // Färg på bilen
-    rect(carX, carY, carSize, carSize * 2, 4); // Rektangel för bilen
+    rect(player.x, player.y, player.size, player.size * 2, 4); // Rektangel för bilen
 
     // Tangentbordstyrning
     if (keyIsDown(RIGHT_ARROW) || keyIsDown('d') || keyIsDown('D')) {
-      carX = carX + carSpeed;
+      player.x = player.x + player.speed;
     }
 
     if (keyIsDown(LEFT_ARROW) || keyIsDown('a') || keyIsDown('A')) {
-      carX = carX - carSpeed;
+      player.x = player.x - player.speed;
     }
 
     if (keyIsDown(UP_ARROW) || keyIsDown('w') || keyIsDown('W')) {
-      carY = carY - carSpeed;
+      player.y = player.y - player.speed;
     }
 
     if (keyIsDown(DOWN_ARROW) || keyIsDown('s') || keyIsDown('S')) {
-      carY = carY + carSpeed;
+      player.y = player.y + player.speed;
     }
 
     // Begränsa bilens rörelse inom skärmen
-    carX = constrain(carX, 75, width - 75 - carSize);
-    carY = constrain(carY, 0, height - carSize * 2);
+    player.x = constrain(player.x, 75, width - 75 - player.size);
+    player.y = constrain(player.y, 0, height - player.size * 2);
 
     // Rita motståndarbilen
     fill('red'); // Färg för motståndarbilen
-    rect(enemyX, enemyY, enemySize, enemySize * 2, 4); // Form för motståndarbilen
+    rect(enemy.x, enemy.y, enemy.size, enemy.size * 2, 4); // Form för motståndarbilen
 
     // Rita motståndarbilen - lila
     fill('purple'); // Färg för motståndarbilen
@@ -161,15 +169,15 @@ function draw() {
     }
 
     // Flytta motståndarbilen nedåt
-    enemyY = enemyY + enemySpeed;
+    enemy.y = enemy.y + enemy.speed;
 
     // Flytta motståndarbilen nedåt - lila
     enemy2Y = enemy2Y + enemy2Speed;
 
     // Återställ motståndarbilen när den lämnar skärmen
-    if (enemyY > height) {
-      enemyY = -100; // Starta om ovanför skärmen
-      enemyX = random(75, width - 75 - enemySize); // Slumpa ny horisontell position
+    if (enemy.y > height) {
+      enemy.y = -100; // Starta om ovanför skärmen
+      enemy.x = random(75, width - 75 - enemy.size); // Slumpa ny horisontell position
     }
 
     // Återställ motståndarbilen när den lämnar skärmen - lila
@@ -180,26 +188,26 @@ function draw() {
 
     // Kollision
     if (
-      carX + carSize > enemyX
-      && carY + carSize * 2 > enemyY
-      && carX < enemyX + enemySize
-      && carY < enemyY + enemySize * 2
+      player.x + player.size > enemy.x
+      && player.y + player.size * 2 > enemy.y
+      && player.x < enemy.x + enemy.size
+      && player.y < enemy.y + enemy.size * 2
     ) {
       gameState = "GAMEOVER";
     }
 
     // Kollision - lila
     if (
-      carX + carSize > enemy2X
-      && carY + carSize * 2 > enemy2Y
-      && carX < enemy2X + enemy2Size
-      && carY < enemy2Y + enemy2Size * 2
+      player.x + player.size > enemy2X
+      && player.y + player.size * 2 > enemy2Y
+      && player.x < enemy2X + enemy2Size
+      && player.y < enemy2Y + enemy2Size * 2
     ) {
       gameState = "GAMEOVER";
     }
 
     // Kontrollera att bilarna inte krockar
-    if (enemy2Y <= enemyY + carSize * 2 && enemy2X < enemyX + enemySize && enemy2X + enemy2Size > enemyX) {
+    if (enemy2Y <= enemy.y + player.size * 2 && enemy2X < enemy.x + enemy.size && enemy2X + enemy2Size > enemy.x) {
       enemy2X = floor(random(75, width - 75 - enemy2Size));
       enemy2Y = -105;
     }
@@ -230,16 +238,16 @@ function keyPressed() {
 
     score = 0; // Återställ poängen när spelet startar om
 
-    enemyX = floor(random(75, width - 75 - enemySize)); // Slumpmässig horisontell position
-    enemyY = -100; // Startposition för motståndarbilen (y, utanför skärmen)
+    enemy.x = floor(random(75, width - 75 - enemy.size)); // Slumpmässig horisontell position
+    enemy.y = -100; // Startposition för motståndarbilen (y, utanför skärmen)
 
     enemy2X = floor(random(75, width - 75 - enemy2Size)); // Slumpmässig horisontell position
     enemy2Y = -100; // Startposition för motståndarbilen (y, utanför skärmen)
 
-    carX = floor(random(75, width - 75 - carSize)); // Slumpmässig horisontell position
-    carY = 480;
+    player.x = floor(random(75, width - 75 - player.size)); // Slumpmässig horisontell position
+    player.y = 480;
 
-    enemySpeed = 6; // Återställ hastigheten för motståndarbilen
+    enemy.speed = 6; // Återställ hastigheten för motståndarbilen
     enemy2Speed = 8; // Återställ hastigheten för motståndarbilen - lila
 
     timeOfDay = 0; // Återställ tiden på dagen till dag
@@ -251,13 +259,13 @@ function keyPressed() {
 function resetGame(){
   score = 0; // Återställ poängen när spelet startar om
 
-  enemyX = floor(random(75, width - 75 - enemySize)); // Slumpmässig horisontell position
-  enemyY = -100; // Startposition för motståndarbilen (y, utanför skärmen)
+  enemy.x = floor(random(75, width - 75 - enemy.size)); // Slumpmässig horisontell position
+  enemy.y = -100; // Startposition för motståndarbilen (y, utanför skärmen)
 
   enemy2X = floor(random(75, width - 75 - enemy2Size)); // Slumpmässig horisontell position
   enemy2Y = -100; // Startposition för motståndarbilen (y, utanför skärmen)
 
-  carX = floor(random(75, width - 75 - carSize)); // Slumpmässig horisontell position
-  carY = 480;
+  player.x = floor(random(75, width - 75 - player.size)); // Slumpmässig horisontell position
+  player.y = 480;
 }
   */
