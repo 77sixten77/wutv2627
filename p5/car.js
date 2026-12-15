@@ -31,8 +31,7 @@ let score = 0; // Håller reda på spelarens poäng
 
 function setup() {
   createCanvas(500, 600);
-  enemy.x = floor(random(75, width - 75 - player.size)); // Slumpmässig horisontell position
-  enemy2.x = floor(random(75, width - 75 - player.size)); // Slumpmässig horisontell position
+  resetGame();
 }
 
 function draw() {
@@ -235,30 +234,19 @@ function draw() {
 function keyPressed() {
   //Starta spelet när man trycker blanksteg.
   if (keyCode == 32) {
-    gameState = "PLAY";
-
-    score = 0; // Återställ poängen när spelet startar om
-
-    enemy.x = floor(random(75, width - 75 - enemy.size)); // Slumpmässig horisontell position
-    enemy.y = -100; // Startposition för motståndarbilen (y, utanför skärmen)
-
-    enemy2.x = floor(random(75, width - 75 - enemy2.size)); // Slumpmässig horisontell position
-    enemy2.y = -100; // Startposition för motståndarbilen (y, utanför skärmen)
-
-    player.x = floor(random(75, width - 75 - player.size)); // Slumpmässig horisontell position
-    player.y = 480;
-
-    enemy.speed = 6; // Återställ hastigheten för motståndarbilen
-    enemy2.speed = 8; // Återställ hastigheten för motståndarbilen - lila
-
-    timeOfDay = 0; // Återställ tiden på dagen till dag
+    if (gameState == "GAMEOVER" || gameState == "START") {
+      resetGame();
+      gameState = "PLAY"; // Byt till spel-läge
+    }
   }
 }
 
-/*
+
 // Nollställ spelets grundvärden
 function resetGame(){
   score = 0; // Återställ poängen när spelet startar om
+
+  timeofDay = 0; // Återställ tiden på dagen till dag
 
   enemy.x = floor(random(75, width - 75 - enemy.size)); // Slumpmässig horisontell position
   enemy.y = -100; // Startposition för motståndarbilen (y, utanför skärmen)
@@ -269,6 +257,9 @@ function resetGame(){
   player.x = floor(random(75, width - 75 - player.size)); // Slumpmässig horisontell position
   player.y = 480;
 
-  gameState = "PLAY"; // Ändra spelets tillstånd till "PLAY"
-}
-  */
+  enemy.speed = 5; // Återställ hastigheten för motståndarbilen
+  enemy2.speed = 7; // Återställ hastigheten för motståndarbilen - lila
+  player.speed = 5; // Återställ hastigheten för spelarens bil
+  
+  }
+  
