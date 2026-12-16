@@ -2,21 +2,24 @@ let player = {
   x: 225,
   y: 480,
   size: 50,
-  speed: 5
+  speed: 5,
+  color: "blue",
 }
 
 let enemy = {
   x: 0, // Slumpmässig horisontell position
   y: -75,
   size: 50,
-  speed: 5
+  speed: 5,
+  color: "red",
 }
 
 let enemy2 = {
   x: 0, // Slumpmässig horisontell position
   y: -75,
   size: 50,
-  speed: 7
+  speed: 7,
+  color: "purple",
 }
 
 let timeOfDay = 0;
@@ -95,8 +98,7 @@ function draw() {
     strokeWeight(2);
 
     // Rita bilen
-    fill('blue'); // Färg på bilen
-    rect(player.x, player.y, player.size, player.size * 2, 4); // Rektangel för bilen
+    drawCar(player, true);
 
     // Tangentbordstyrning
     if (keyIsDown(RIGHT_ARROW) || keyIsDown('d') || keyIsDown('D')) {
@@ -120,12 +122,10 @@ function draw() {
     player.y = constrain(player.y, 0, height - player.size * 2);
 
     // Rita motståndarbilen
-    fill('red'); // Färg för motståndarbilen
-    rect(enemy.x, enemy.y, enemy.size, enemy.size * 2, 4); // Form för motståndarbilen
+    drawCar(enemy, false);
 
     // Rita motståndarbilen - lila
-    fill('purple'); // Färg för motståndarbilen
-    rect(enemy2.x, enemy2.y, enemy2.size, enemy2.size * 2, 4); // Form för motståndarbilen
+    drawCar(enemy2, false);
 
     // Rita solen eller månen beroende på tid
     if (timeOfDay === 0) {
@@ -260,6 +260,50 @@ function resetGame(){
   enemy.speed = 5; // Återställ hastigheten för motståndarbilen
   enemy2.speed = 7; // Återställ hastigheten för motståndarbilen - lila
   player.speed = 5; // Återställ hastigheten för spelarens bil
-  
+}
+
+function drawCar(car, isFacingUp) {
+  let w = car.size;  // Bilens bredd
+  let h = car.size * 2; // Bilens höjd
+
+  push(); // Spara transformationsstaten
+
+  // Om bilen inte är vänd uppåt, spegelvänd den vertikalt
+  if (!isFacingUp) {
+    translate(car.x + w / 2, car.y + h / 2); // Flytta till bilens mittpunkt
+    scale(1, -1); // Spegelvänd vertikalt
+    translate(-(car.x + w / 2), -(car.y + h / 2)); // Flytta tillbaka
   }
+
+  // 1. Hjul
+  fill(30);
+  rect(car.x - 4, car.y + 15, 8, 24, 3);
+  rect(car.x + w - 4, car.y + 15, 8, 24, 3);
+  rect(car.x - 4, car.y + 70, 8, 24, 3);
+  rect(car.x + w - 4, car.y + 70, 8, 24, 3);
+
+  // 2. Kaross
+  fill(car.color);
+  rect(car.x, car.y, w, h, 12);
+
+  // 3. Framruta & bakruta
+  fill(40, 50, 65);
+  rect(car.x + 7, car.y + 24, w - 14, 20, 5);
+  rect(car.x + 9, car.y + 75, w - 18, 13, 4);
+
+  // 4. Biltak
+  fill(255, 255, 255, 45);
+  rect(car.x + 10, car.y + 48, w - 20, 24, 4);
+
+  // 5. Strålkastare (gula fram, röda bak)
+  fill(255, 255, 180);
+  rect(car.x + 7, car.y, 12, 5, 2);
+  rect(car.x + w - 19, car.y, 12, 5, 2);
+
+  fill(220, 20, 20);
+  rect(car.x + 7, car.y + h - 4, 12, 4, 2);
+  rect(car.x + w - 19, car.y + h - 4, 12, 4, 2);
+
+  pop(); // Återställ transformationsstaten
+}
   
