@@ -61,8 +61,8 @@ function draw() {
 
     if (frameCount % 60 === 0) { // Öka poängen varje sekund
       score = score + 1;
-      enemy.speed = enemy.speed * 1.01; // Öka hastigheten för motståndarbilen
-      enemy2.speed = enemy2.speed * 1.01; // Öka hastigheten för motståndarbilen - lila
+      enemy.speed = enemy.speed * 1.013; // Öka hastigheten för motståndarbilen
+      enemy2.speed = enemy2.speed * 1.013; // Öka hastigheten för motståndarbilen - lila
     }
 
     //Svart outline på allting
